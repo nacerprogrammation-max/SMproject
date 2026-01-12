@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <title>إنشاء حساب - Discord</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <!-- Animated Background Circles -->
+  <div class="auth-circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Auth Container -->
+  <div class="auth-container">
+    <h2>إنشاء حساب</h2>
+    
+    <form id="register-form" class="auth-form" novalidate>
+      <!-- Profile Picture Upload -->
+      <div class="form-group profile-picture-group">
+        <div class="profile-picture-upload">
+          <div class="profile-picture-preview" id="profile-picture-preview">
+            <span class="profile-picture-placeholder">📷</span>
+            <img id="profile-picture-img" style="display: none;" />
+          </div>
+          <label for="profile-picture-input" class="profile-picture-label">
+            اختر صورة شخصية
+          </label>
+          <input 
+            type="file" 
+            id="profile-picture-input" 
+            accept="image/*" 
+            style="display: none;"
+          />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label">
+          <span class="required">*</span>
+          البريد الإلكتروني
+        </label>
+        <input type="email" id="reg-email" required />
+      </div>
+
+      <!-- Display Name -->
+      <div class="form-group">
+        <label class="form-label">الاسم المعروض</label>
+        <input type="text" id="reg-displayname" />
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label">
+          <span class="required">*</span>
+          اسم المستخدم
+        </label>
+        <input type="text" id="reg-username" required />
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label">
+          <span class="required">*</span>
+          كلمة المرور
+        </label>
+        <input type="password" id="reg-password" required />
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group">
+        <label class="form-label">
+          <span class="required">*</span>
+          تاريخ الميلاد
+        </label>
+        <div class="dob-group">
+          <select id="reg-year" required>
+            <option value="">السنة</option>
+          </select>
+          <select id="reg-day" required>
+            <option value="">اليوم</option>
+          </select>
+          <select id="reg-month" required>
+            <option value="">الشهر</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Newsletter Checkbox -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="reg-newsletter" />
+        <label for="reg-newsletter">
+          (اختياري) لا بأس بإرسال رسائل بريد إلكتروني لي تحتوي على تحديثات ونصائح وعروض خاصة. يمكنك إلغاء الاشتراك في أي وقت.
+        </label>
+      </div>
+
+      <!-- Terms Text -->
+      <div class="terms-text">
+        بالنقر على "إنشاء حساب"، فإنك توافق على 
+        <a href="#">شروط الخدمة</a> 
+        وقد قرأت 
+        <a href="#">سياسة الخصوصية</a>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="auth-button">إنشاء حساب</button>
+
+      <!-- Error Message -->
+      <div id="reg-error" class="error-message" style="display: none;"></div>
+    </form>
+
+    <!-- Footer Link -->
+    <div class="auth-footer">
+      <p class="auth-footer-text">
+        <a href="signin_users.html">لديك حساب بالفعل؟</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

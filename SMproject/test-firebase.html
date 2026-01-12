@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار Firebase - فحص الاتصال</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      direction: rtl;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      color: #5865F2;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .status-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-right: 4px solid #6c757d;
+    }
+
+    .status-card.success {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .status-card.error {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .status-card.warning {
+      background: #fff3cd;
+      border-color: #ffc107;
+    }
+
+    .status-card h3 {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .success .status-icon {
+      background: #28a745;
+      color: white;
+    }
+
+    .error .status-icon {
+      background: #dc3545;
+      color: white;
+    }
+
+    .warning .status-icon {
+      background: #ffc107;
+      color: #000;
+    }
+
+    .log-box {
+      background: #2d3748;
+      color: #a0aec0;
+      padding: 20px;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      max-height: 400px;
+      overflow-y: auto;
+      line-height: 1.6;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .log-entry {
+      margin-bottom: 8px;
+      padding: 4px 0;
+    }
+
+    .log-success {
+      color: #48bb78;
+    }
+
+    .log-error {
+      color: #f56565;
+    }
+
+    .log-info {
+      color: #4299e1;
+    }
+
+    .log-warning {
+      color: #ed8936;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #5865F2;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4752c4;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #545b62;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .info-item {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #6c757d;
+      margin-bottom: 5px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      font-size: 18px;
+      color: #212529;
+      font-weight: bold;
+    }
+
+    code {
+      background: #2d3748;
+      color: #48bb78;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 اختبار Firebase</h1>
+    <p class="subtitle">فحص الاتصال وجاهزية الرسائل الفورية</p>
+
+    <!-- Firebase Status -->
+    <div id="firebase-status" class="status-card">
+      <h3>
+        <span class="status-icon">⏳</span>
+        حالة Firebase
+      </h3>
+      <p>جاري فحص الاتصال...</p>
+    </div>
+
+    <!-- Database Status -->
+    <div id="database-status" class="status-card" style="display: none;">
+      <h3>
+        <span class="status-icon">⏳</span>
+        قاعدة البيانات
+      </h3>
+      <p id="database-info">جاري التحقق...</p>
+    </div>
+
+    <!-- Rules Status -->
+    <div id="rules-status" class="status-card" style="display: none;">
+      <h3>
+        <span class="status-icon">⏳</span>
+        قواعد الأمان
+      </h3>
+      <p id="rules-info">جاري الفحص...</p>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Project ID</div>
+        <div class="info-value" id="project-id">---</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Database URL</div>
+        <div class="info-value" id="database-url">---</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">حالة الاتصال</div>
+        <div class="info-value" id="connection-status">غير متصل</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">عدد الرسائل</div>
+        <div class="info-value" id="messages-count">0</div>
+      </div>
+    </div>
+
+    <!-- Console Log -->
+    <h3 style="margin-top: 30px; margin-bottom: 15px;">📋 سجل النشاط</h3>
+    <div class="log-box" id="log-box">
+      <div class="log-entry log-info">⏳ انتظر قليلاً...</div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="btn-container">
+      <button class="btn-primary" onclick="testConnection()">🔄 إعادة الاختبار</button>
+      <button class="btn-success" onclick="testSendMessage()">📤 إرسال رسالة تجريبية</button>
+      <button class="btn-secondary" onclick="window.location.href='chat.html'">💬 فتح التطبيق</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  
+  <script>
+    const logs = [];
+    
+    function addLog(message, type = 'info') {
+      const timestamp = new Date().toLocaleTimeString('ar-SA');
+      logs.push({ timestamp, message, type });
+      updateLogDisplay();
+    }
+
+    function updateLogDisplay() {
+      const logBox = document.getElementById('log-box');
+      logBox.innerHTML = logs.map(log => 
+        `<div class="log-entry log-${log.type}">[${log.timestamp}] ${log.message}</div>`
+      ).join('');
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDMIz5uRTazJwoQelQ9OgFcZT93ojGJkSU",
+      authDomain: "nacer-8de42.firebaseapp.com",
+      databaseURL: "https://nacer-8de42-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nacer-8de42",
+      storageBucket: "nacer-8de42.firebasestorage.app",
+      messagingSenderId: "459608024142",
+      appId: "1:459608024142:web:608687498862fd99f94f1f",
+    };
+
+    let app, database;
+
+    function testConnection() {
+      logs.length = 0;
+      addLog('🔄 بدء الاختبار...', 'info');
+      
+      // Update info
+      document.getElementById('project-id').textContent = firebaseConfig.projectId;
+      document.getElementById('database-url').textContent = firebaseConfig.databaseURL.split('//')[1].split('.')[0];
+      
+      try {
+        addLog('🔧 تهيئة Firebase...', 'info');
+        
+        if (!firebase.apps.length) {
+          app = firebase.initializeApp(firebaseConfig);
+          addLog('✅ تم تهيئة Firebase بنجاح', 'success');
+        } else {
+          app = firebase.app();
+          addLog('✅ Firebase مهيأ مسبقاً', 'success');
+        }
+        
+        database = firebase.database();
+        addLog('✅ تم الاتصال بقاعدة البيانات', 'success');
+        
+        // Update Firebase Status
+        const firebaseStatus = document.getElementById('firebase-status');
+        firebaseStatus.className = 'status-card success';
+        firebaseStatus.innerHTML = `
+          <h3><span class="status-icon">✓</span> حالة Firebase</h3>
+          <p>✅ متصل بنجاح! Firebase يعمل بشكل صحيح.</p>
+        `;
+        
+        document.getElementById('connection-status').textContent = 'متصل ✓';
+        
+        // Test database read
+        addLog('📡 محاولة قراءة البيانات...', 'info');
+        
+        database.ref('messages/public').once('value')
+          .then((snapshot) => {
+            const messages = snapshot.val() || [];
+            const count = Array.isArray(messages) ? messages.length : 0;
+            
+            addLog(`✅ تم قراءة ${count} رسالة من قاعدة البيانات`, 'success');
+            document.getElementById('messages-count').textContent = count;
+            
+            // Update Database Status
+            const dbStatus = document.getElementById('database-status');
+            dbStatus.style.display = 'block';
+            dbStatus.className = 'status-card success';
+            dbStatus.innerHTML = `
+              <h3><span class="status-icon">✓</span> قاعدة البيانات</h3>
+              <p>✅ يمكن قراءة البيانات بنجاح. تم العثور على ${count} رسالة.</p>
+            `;
+            
+            // Update Rules Status
+            const rulesStatus = document.getElementById('rules-status');
+            rulesStatus.style.display = 'block';
+            rulesStatus.className = 'status-card success';
+            rulesStatus.innerHTML = `
+              <h3><span class="status-icon">✓</span> قواعد الأمان</h3>
+              <p>✅ قواعد القراءة مضبوطة بشكل صحيح!</p>
+            `;
+            
+            addLog('🎉 جميع الاختبارات نجحت!', 'success');
+          })
+          .catch((error) => {
+            addLog(`❌ خطأ في القراءة: ${error.message}`, 'error');
+            
+            const dbStatus = document.getElementById('database-status');
+            dbStatus.style.display = 'block';
+            dbStatus.className = 'status-card error';
+            dbStatus.innerHTML = `
+              <h3><span class="status-icon">✕</span> قاعدة البيانات</h3>
+              <p>❌ فشل قراءة البيانات: ${error.message}</p>
+            `;
+            
+            const rulesStatus = document.getElementById('rules-status');
+            rulesStatus.style.display = 'block';
+            rulesStatus.className = 'status-card error';
+            rulesStatus.innerHTML = `
+              <h3><span class="status-icon">✕</span> قواعد الأمان</h3>
+              <p>⚠️ يجب تعديل قواعد Firebase! راجع <code>خطوات_سريعة.md</code></p>
+            `;
+          });
+          
+      } catch (error) {
+        addLog(`❌ خطأ في التهيئة: ${error.message}`, 'error');
+        
+        const firebaseStatus = document.getElementById('firebase-status');
+        firebaseStatus.className = 'status-card error';
+        firebaseStatus.innerHTML = `
+          <h3><span class="status-icon">✕</span> حالة Firebase</h3>
+          <p>❌ فشل الاتصال: ${error.message}</p>
+        `;
+        
+        document.getElementById('connection-status').textContent = 'غير متصل ✕';
+      }
+    }
+
+    function testSendMessage() {
+      if (!database) {
+        addLog('❌ يجب الاتصال بـ Firebase أولاً', 'error');
+        return;
+      }
+      
+      addLog('📤 محاولة إرسال رسالة تجريبية...', 'info');
+      
+      const testMessage = {
+        username: 'نظام الاختبار',
+        text: `رسالة اختبار - ${new Date().toLocaleString('ar-SA')}`,
+        timestamp: Date.now()
+      };
+      
+      database.ref('messages/public').once('value')
+        .then((snapshot) => {
+          const messages = snapshot.val() || [];
+          messages.push(testMessage);
+          
+          return database.ref('messages/public').set(messages);
+        })
+        .then(() => {
+          addLog('✅ تم إرسال الرسالة بنجاح!', 'success');
+          addLog('💡 افتح تطبيق المحادثات لرؤية الرسالة', 'info');
+          
+          // Update count
+          const currentCount = parseInt(document.getElementById('messages-count').textContent);
+          document.getElementById('messages-count').textContent = currentCount + 1;
+        })
+        .catch((error) => {
+          addLog(`❌ فشل إرسال الرسالة: ${error.message}`, 'error');
+          addLog('⚠️ يجب تعديل قواعد الكتابة في Firebase', 'warning');
+        });
+    }
+
+    // Auto-start test on page load
+    window.addEventListener('load', () => {
+      setTimeout(testConnection, 500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار سرعة الرسائل</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    h1 {
+      text-align: center;
+      color: #667eea;
+      margin: 0 0 20px 0;
+    }
+    
+    .timer {
+      text-align: center;
+      font-size: 48px;
+      font-weight: bold;
+      color: #764ba2;
+      margin: 20px 0;
+      min-height: 60px;
+    }
+    
+    .message-display {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 100px;
+      margin: 20px 0;
+      font-size: 18px;
+      text-align: center;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+    }
+    
+    .btn-send {
+      background: #28a745;
+      color: white;
+    }
+    
+    .btn-reset {
+      background: #dc3545;
+      color: white;
+    }
+    
+    .status {
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    
+    .status-ready {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .status-waiting {
+      background: #fff3cd;
+      color: #856404;
+    }
+    
+    .instructions {
+      background: #e7f3ff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .instructions strong {
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ اختبار سرعة الرسائل</h1>
+    
+    <div class="instructions">
+      <strong>طريقة الاختبار:</strong><br>
+      1. افتح هذه الصفحة في نافذتين (Ctrl + N)<br>
+      2. في النافذة الأولى: اضغط "إرسال رسالة"<br>
+      3. في النافذة الثانية: انتظر وشوف كم ثانية استغرقت!<br>
+      <strong>المتوقع: أقل من 2 ثانية</strong>
+    </div>
+    
+    <div id="status" class="status status-waiting">
+      ⏳ جاري الاتصال...
+    </div>
+    
+    <div class="timer" id="timer">--</div>
+    
+    <div class="message-display" id="messageDisplay">
+      انتظر الرسالة...
+    </div>
+    
+    <div class="controls">
+      <button class="btn-send" onclick="sendTestMessage()">📤 إرسال رسالة</button>
+      <button class="btn-reset" onclick="resetTest()">🔄 إعادة تعيين</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDMIz5uRTazJwoQelQ9OgFcZT93ojGJkSU",
+      authDomain: "nacer-8de42.firebaseapp.com",
+      databaseURL: "https://nacer-8de42-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nacer-8de42",
+      storageBucket: "nacer-8de42.firebasestorage.app",
+      messagingSenderId: "459608024142",
+      appId: "1:459608024142:web:608687498862fd99f94f1f",
+    };
+
+    let database = null;
+    let startTime = null;
+    
+    // تهيئة Firebase
+    async function init() {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        database = firebase.database();
+        
+        // الاستماع للرسائل
+        database.ref('speed_test').on('value', (snapshot) => {
+          const data = snapshot.val();
+          if (data && data.timestamp) {
+            onMessageReceived(data);
+          }
+        });
+        
+        document.getElementById('status').className = 'status status-ready';
+        document.getElementById('status').textContent = '✅ جاهز - ابدأ الاختبار!';
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('status').textContent = '❌ خطأ: ' + error.message;
+      }
+    }
+
+    // إرسال رسالة اختبار
+    async function sendTestMessage() {
+      if (!database) return;
+      
+      startTime = Date.now();
+      const message = {
+        text: 'رسالة اختبار - ' + Math.random().toString(36).substr(2, 9),
+        timestamp: startTime,
+        sender: 'النافذة ' + (Math.random() * 100).toFixed(0)
+      };
+      
+      try {
+        await database.ref('speed_test').set(message);
+        document.getElementById('messageDisplay').textContent = 'تم الإرسال... انتظر الاستقبال في النافذة الأخرى';
+        document.getElementById('timer').textContent = '⏳';
+      } catch (error) {
+        alert('خطأ: ' + error.message);
+      }
+    }
+
+    // عند استقبال رسالة
+    function onMessageReceived(data) {
+      const receiveTime = Date.now();
+      const sendTime = data.timestamp;
+      const delay = ((receiveTime - sendTime) / 1000).toFixed(2);
+      
+      document.getElementById('messageDisplay').innerHTML = `
+        <strong>📨 ${data.text}</strong><br>
+        من: ${data.sender}
+      `;
+      
+      document.getElementById('timer').textContent = delay + ' ثانية';
+      
+      // تغيير اللون حسب السرعة
+      const timerEl = document.getElementById('timer');
+      if (delay < 1) {
+        timerEl.style.color = '#28a745'; // أخضر - سريع جداً
+      } else if (delay < 2) {
+        timerEl.style.color = '#ffc107'; // أصفر - جيد
+      } else {
+        timerEl.style.color = '#dc3545'; // أحمر - بطيء
+      }
+    }
+
+    // إعادة تعيين
+    function resetTest() {
+      document.getElementById('timer').textContent = '--';
+      document.getElementById('messageDisplay').textContent = 'انتظر الرسالة...';
+      document.getElementById('timer').style.color = '#764ba2';
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>

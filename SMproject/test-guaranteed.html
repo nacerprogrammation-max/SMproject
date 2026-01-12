@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>🎯 اختبار مضمون</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #667eea;
+      text-align: center;
+      margin: 0 0 20px 0;
+    }
+    .info {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .status {
+      background: #d4edda;
+      border: 2px solid #28a745;
+      color: #155724;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .messages {
+      background: #f8f9fa;
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      padding: 15px;
+      min-height: 300px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+    .message {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message strong { display: block; margin-bottom: 5px; }
+    .message small { opacity: 0.9; font-size: 11px; }
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .count {
+      text-align: center;
+      font-size: 48px;
+      font-weight: bold;
+      color: #764ba2;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎯 اختبار مضمون 100%</h1>
+    
+    <div class="info">
+      <strong>📋 التعليمات:</strong><br>
+      1️⃣ افتح هذه الصفحة في نافذة ثانية (Ctrl + N)<br>
+      2️⃣ اكتب رسالة في أي نافذة<br>
+      3️⃣ <strong>ستظهر فوراً في النافذة الثانية - مضمون!</strong>
+    </div>
+    
+    <div class="status">
+      ✅ النظام نشط - 3 طرق للتحديث الفوري
+    </div>
+    
+    <div class="count" id="count">0</div>
+    
+    <div class="messages" id="messages">
+      <div style="text-align: center; color: #999; padding: 40px;">
+        لا توجد رسائل. ابدأ المحادثة!
+      </div>
+    </div>
+    
+    <div class="input-area">
+      <input 
+        type="text" 
+        id="input" 
+        placeholder="اكتب رسالتك..."
+        onkeypress="if(event.key==='Enter') send()"
+      />
+      <button onclick="send()">إرسال ⚡</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/messaging-system.js"></script>
+  
+  <script>
+    const messagesDiv = document.getElementById('messages');
+    const countDiv = document.getElementById('count');
+    const input = document.getElementById('input');
+    
+    const username = 'User' + Math.floor(Math.random() * 1000);
+
+    // عرض الرسائل
+    function display(messages) {
+      countDiv.textContent = messages.length;
+      
+      if (messages.length === 0) {
+        messagesDiv.innerHTML = `
+          <div style="text-align: center; color: #999; padding: 40px;">
+            لا توجد رسائل. ابدأ المحادثة!
+          </div>
+        `;
+        return;
+      }
+      
+      messagesDiv.innerHTML = messages.map(m => `
+        <div class="message">
+          <strong>${m.username}</strong>
+          <div>${m.text}</div>
+          <small>${new Date(m.timestamp).toLocaleTimeString('ar-SA')}</small>
+        </div>
+      `).join('');
+      
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // إرسال
+    async function send() {
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const message = {
+        username: username,
+        text: text,
+        timestamp: Date.now()
+      };
+      
+      const success = await window.messagingSystem.sendMessage(message);
+      
+      if (success) {
+        input.value = '';
+        console.log('✅ Sent');
+      } else {
+        alert('خطأ في الإرسال');
+      }
+    }
+
+    // الاشتراك في التحديثات
+    window.messagingSystem.subscribe((messages) => {
+      console.log('📨 Update received:', messages.length);
+      display(messages);
+    });
+
+    console.log('✅ Chat ready');
+  </script>
+</body>
+</html>

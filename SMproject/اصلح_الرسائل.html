@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔧 إصلاح مشكلة الرسائل</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      direction: rtl;
+    }
+
+    .container {
+      background: white;
+      border-radius: 30px;
+      padding: 50px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 100px;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    h1 {
+      color: #f5576c;
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+
+    .problem {
+      background: #fff3cd;
+      border: 3px dashed #ffc107;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .problem h2 {
+      color: #856404;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .problem p {
+      color: #856404;
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .solution {
+      background: #d4edda;
+      border: 3px solid #28a745;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: right;
+    }
+
+    .solution h2 {
+      color: #155724;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      font-size: 1.1em;
+      position: relative;
+      padding-right: 60px;
+    }
+
+    .steps li:before {
+      content: counter(step);
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: #28a745;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .code-box {
+      background: #2d3748;
+      color: #48bb78;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      margin: 15px 0;
+      text-align: left;
+      direction: ltr;
+      overflow-x: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 20px 40px;
+      background: #f5576c;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      font-size: 1.3em;
+      font-weight: bold;
+      margin: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+    }
+
+    .btn:hover {
+      background: #d84555;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+    }
+
+    .btn-secondary:hover {
+      background: #545b62;
+    }
+
+    .note {
+      background: #e7f3ff;
+      border-right: 4px solid #0066cc;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: right;
+    }
+
+    .note strong {
+      color: #0066cc;
+    }
+
+    .success-msg {
+      background: #28a745;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">⚠️</div>
+    <h1>الرسائل ما توصل؟</h1>
+    
+    <div class="problem">
+      <h2>🔴 المشكلة</h2>
+      <p>
+        لما تبعث رسالة في الشات العام، ما توصل للمستخدمين الآخرين.<br>
+        <strong>السبب:</strong> قواعد Firebase مقفلة ومحتاجة تضبط!
+      </p>
+    </div>
+
+    <div class="solution">
+      <h2>✅ الحل (دقيقتين فقط)</h2>
+      
+      <ol class="steps">
+        <li>
+          افتح Firebase Console عن طريق الزر أدناه
+        </li>
+        
+        <li>
+          من القائمة اليسار، اضغط على<br>
+          <strong>Realtime Database</strong>
+        </li>
+        
+        <li>
+          اضغط على تبويب <strong>Rules</strong> (القواعد)
+        </li>
+        
+        <li>
+          احذف كل الكود الموجود والصق هذا:
+          <div class="code-box">{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}</div>
+        </li>
+        
+        <li>
+          اضغط زر <strong>Publish</strong> (نشر) الأزرق
+        </li>
+      </ol>
+
+      <div class="success-msg">
+        🎉 بعد ما تنشر القواعد، الرسائل بتشتغل فوراً!
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>💡 ملاحظة:</strong> هذه القواعد للتطوير والتجربة. تسمح لأي شخص بالقراءة والكتابة. 
+      لو تبي أمان أكثر بعدين، راجع ملف <code>Firebase_Rules_Setup.md</code>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <a href="https://console.firebase.google.com/project/nacer-8de42/database/nacer-8de42-default-rtdb/rules" 
+         target="_blank" 
+         class="btn">
+        🔧 افتح Firebase Console الآن
+      </a>
+      <br>
+      <a href="chat.html" class="btn btn-secondary">
+        💬 ارجع للمحادثات
+      </a>
+    </div>
+
+    <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #eee;">
+      <p style="color: #666; font-size: 0.9em;">
+        <strong>محتاج مساعدة؟</strong><br>
+        شوف: <code>خطوات_سريعة.md</code> أو <code>CHECKLIST_AR.md</code>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيف تختبر نظام الرسائل الفورية</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      direction: rtl;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+    
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.2em;
+    }
+    
+    .step {
+      background: #f8f9fa;
+      border-right: 4px solid #667eea;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    
+    .step h2 {
+      color: #667eea;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .step-number {
+      background: #667eea;
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .step ul {
+      margin-right: 20px;
+      margin-top: 10px;
+    }
+    
+    .step li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    
+    .warning {
+      background: #fff3cd;
+      border-right: 4px solid #ffc107;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    
+    .success {
+      background: #d4edda;
+      border-right: 4px solid #28a745;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    
+    .button {
+      background: #667eea;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px 5px;
+      transition: transform 0.2s;
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+      background: #5568d3;
+    }
+    
+    .code {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    
+    .feature {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    
+    .feature h3 {
+      margin-bottom: 10px;
+      font-size: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 اختبار نظام الرسائل الفورية</h1>
+    <p class="subtitle">دليل شامل لتجربة النظام في 5 دقائق</p>
+    
+    <div class="warning">
+      <strong>⚠️ مهم جداً:</strong> لن ترى التغييرات إلا إذا فتحت نافذتين أو متصفحين مختلفين!
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <h3>⚡</h3>
+        <p>رسائل فورية</p>
+        <small>تصل خلال ثانية</small>
+      </div>
+      <div class="feature">
+        <h3>🔔</h3>
+        <p>إشعارات صوتية</p>
+        <small>صوت عند الرسائل الجديدة</small>
+      </div>
+      <div class="feature">
+        <h3>✅</h3>
+        <p>علامة "شوهدت"</p>
+        <small>تظهر عند القراءة</small>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">1</span>
+        افتح النافذة الأولى
+      </h2>
+      <ul>
+        <li>افتح ملف <code>index.html</code> في المتصفح</li>
+        <li>سجل حساب جديد (مثلاً: أحمد)</li>
+        <li>سجل الدخول</li>
+      </ul>
+      <div class="code">اسم المستخدم: أحمد<br>البريد: ahmed@test.com<br>كلمة المرور: 123456</div>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">2</span>
+        افتح النافذة الثانية (مهم!)
+      </h2>
+      <ul>
+        <li><strong>اضغط Ctrl+Shift+N</strong> لفتح نافذة Incognito</li>
+        <li>أو استخدم متصفح مختلف (Firefox, Edge)</li>
+        <li>افتح نفس ملف <code>index.html</code></li>
+        <li>سجل حساب جديد (مثلاً: محمد)</li>
+      </ul>
+      <div class="code">اسم المستخدم: محمد<br>البريد: mohamed@test.com<br>كلمة المرور: 123456</div>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">3</span>
+        أرسل طلب صداقة
+      </h2>
+      <ul>
+        <li><strong>في نافذة أحمد:</strong> اضغط على أيقونة البحث 🔍</li>
+        <li>ابحث عن "محمد"</li>
+        <li>اضغط "إضافة"</li>
+        <li>سترى رسالة: "تم إرسال طلب الصداقة بنجاح"</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">4</span>
+        اقبل الطلب (يصل تلقائياً!)
+      </h2>
+      <ul>
+        <li><strong>في نافذة محمد:</strong> انتظر ثانية واحدة</li>
+        <li>سيظهر رقم 1 على أيقونة الجرس 🔔</li>
+        <li>اضغط على الجرس</li>
+        <li>سترى طلب من "أحمد"</li>
+        <li>اضغط ✓ للقبول</li>
+      </ul>
+      <div class="success">
+        <strong>✅ رائع!</strong> الآن أصبحتما أصدقاء
+      </div>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">5</span>
+        ابدأ المحادثة! 🎉
+      </h2>
+      <ul>
+        <li><strong>في نافذة أحمد:</strong> اضغط على اسم "محمد" في قائمة الأصدقاء</li>
+        <li>اكتب رسالة: "مرحباً يا محمد!"</li>
+        <li>اضغط "إرسال"</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h2>
+        <span class="step-number">6</span>
+        شاهد السحر! ✨
+      </h2>
+      <ul>
+        <li><strong>في نافذة محمد:</strong> خلال ثانية واحدة:</li>
+        <li>🔔 ستسمع صوت تنبيه</li>
+        <li>💬 ستظهر الرسالة تلقائياً</li>
+        <li>✅ سيرى أحمد "شوهدت" تحت رسالته</li>
+      </ul>
+      <div class="success">
+        <strong>🎊 تهانينا!</strong> نظام الرسائل الفورية يعمل بنجاح!
+      </div>
+    </div>
+
+    <div class="warning">
+      <h3>💡 نصائح مهمة:</h3>
+      <ul style="margin-right: 20px; margin-top: 10px;">
+        <li>يجب أن تكون النافذتين مفتوحتين في نفس الوقت</li>
+        <li>الرسائل تصل خلال ثانية واحدة (ليس فورياً 100%)</li>
+        <li>إذا لم تصل الرسالة، انتظر ثانية أخرى</li>
+        <li>جرب المحادثة العامة - اضغط على أيقونة الرسالة في الشريط الأيمن</li>
+      </ul>
+    </div>
+
+    <h2 style="margin-top: 40px; margin-bottom: 20px;">🎮 تحديات إضافية:</h2>
+    
+    <div class="step">
+      <h3>المحادثة العامة</h3>
+      <ul>
+        <li>اضغط على أيقونة الرسالة 💬 في الشريط الأيمن</li>
+        <li>اكتب رسالة</li>
+        <li>جميع المستخدمين سيشاهدونها!</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>إنشاء مجموعة</h3>
+      <ul>
+        <li>اضغط على أيقونة ➕ في الشريط الأيمن</li>
+        <li>أدخل اسم المجموعة</li>
+        <li>اختر الأصدقاء</li>
+        <li>ابدأ الدردشة الجماعية!</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="index.html" class="button">🚀 ابدأ الآن</a>
+      <a href="REALTIME_MESSAGING_GUIDE.md" class="button" style="background: #28a745;">📖 الدليل الكامل</a>
+    </div>
+
+    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+      <h3>❓ هل لا تزال الرسائل لا تصل؟</h3>
+      <p style="margin-top: 10px;">تأكد من:</p>
+      <ol style="margin-right: 30px; margin-top: 10px; line-height: 2;">
+        <li>فتح نافذتين مختلفتين (Incognito أو متصفح آخر)</li>
+        <li>تسجيل الدخول بمستخدمين مختلفين</li>
+        <li>أن المستخدمين أصدقاء (بعد قبول طلب الصداقة)</li>
+        <li>الانتظار ثانية واحدة بعد إرسال الرسالة</li>
+        <li>أن localStorage مفعّل في المتصفح</li>
+      </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; color: #666;">
+      <p>صُنع بـ ❤️ لتجربة أفضل</p>
+      <p style="margin-top: 10px; font-size: 0.9em;">نظام رسائل فورية بدون backend - مبني بالكامل على Frontend</p>
+    </div>
+  </div>
+</body>
+</html>

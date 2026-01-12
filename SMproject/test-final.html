@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>✅ اختبار نهائي</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .box {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 { color: #667eea; text-align: center; margin: 0 0 30px 0; }
+    .counter {
+      font-size: 72px;
+      text-align: center;
+      color: #764ba2;
+      font-weight: bold;
+      margin: 30px 0;
+    }
+    button {
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    .status {
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    .status-ok { background: #d4edda; color: #155724; }
+    .status-wait { background: #fff3cd; color: #856404; }
+    .status-error { background: #f8d7da; color: #721c24; }
+    .info {
+      background: #e7f3ff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🔥 اختبار الرسائل الفورية</h1>
+    
+    <div class="info">
+      <strong>📋 التعليمات:</strong><br>
+      1️⃣ افتح هذه الصفحة في نافذتين (Ctrl + N)<br>
+      2️⃣ اضغط "أرسل رسالة" في النافذة الأولى<br>
+      3️⃣ شوف العداد في النافذة الثانية<br>
+      <strong>✅ المفروض يتغير خلال 1-2 ثانية!</strong>
+    </div>
+    
+    <div id="status" class="status status-wait">⏳ جاري الاتصال...</div>
+    
+    <div class="counter" id="counter">0</div>
+    
+    <button onclick="send()">📤 أرسل رسالة</button>
+    <button onclick="location.reload()" style="background: #dc3545;">🔄 تحديث الصفحة</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  
+  <script>
+    const config = {
+      apiKey: "AIzaSyDMIz5uRTazJwoQelQ9OgFcZT93ojGJkSU",
+      authDomain: "nacer-8de42.firebaseapp.com",
+      databaseURL: "https://nacer-8de42-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nacer-8de42",
+      storageBucket: "nacer-8de42.firebasestorage.app",
+      messagingSenderId: "459608024142",
+      appId: "1:459608024142:web:608687498862fd99f94f1f",
+    };
+
+    let db = null;
+
+    // تهيئة وتفعيل الاستماع
+    async function init() {
+      try {
+        console.log('🔄 تهيئة Firebase...');
+        
+        if (!firebase.apps.length) {
+          firebase.initializeApp(config);
+        }
+        db = firebase.database();
+        
+        console.log('✅ Firebase جاهز');
+        
+        // الاستماع الفوري
+        db.ref('final_test').on('value', (snap) => {
+          const data = snap.val() || { count: 0 };
+          document.getElementById('counter').textContent = data.count;
+          console.log('📨 تحديث:', data.count);
+        });
+        
+        document.getElementById('status').className = 'status status-ok';
+        document.getElementById('status').textContent = '✅ متصل - جاهز!';
+        
+      } catch (error) {
+        console.error('❌ خطأ:', error);
+        document.getElementById('status').className = 'status status-error';
+        document.getElementById('status').textContent = '❌ خطأ: ' + error.message;
+      }
+    }
+
+    // إرسال
+    async function send() {
+      if (!db) return alert('غير متصل!');
+      
+      try {
+        const snap = await db.ref('final_test').once('value');
+        const current = snap.val() || { count: 0 };
+        const newCount = current.count + 1;
+        
+        await db.ref('final_test').set({ count: newCount });
+        console.log('✅ تم الإرسال:', newCount);
+        
+      } catch (error) {
+        alert('خطأ: ' + error.message);
+      }
+    }
+
+    // بدء فوري
+    init();
+  </script>
+</body>
+</html>

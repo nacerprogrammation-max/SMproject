@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار المشروع</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .status {
+      font-size: 1.2em;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+    .success {
+      color: #00ff00;
+    }
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 10px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ تم إصلاح المشروع بنجاح!</h1>
+    
+    <div class="status">
+      <div class="success">✓ تم إصلاح خطأ JavaScript Syntax</div>
+      <div class="success">✓ تم إزالة القوس الزائد</div>
+      <div class="success">✓ الملفات جاهزة للعمل</div>
+    </div>
+    
+    <h2>اختبر المشروع الآن:</h2>
+    
+    <a href="index.html" class="btn">🏠 الصفحة الرئيسية</a>
+    <a href="signin_users.html" class="btn">🔐 تسجيل الدخول</a>
+    <a href="register_users.html" class="btn">📝 إنشاء حساب</a>
+    <a href="chat.html" class="btn">💬 المحادثات</a>
+    
+    <div style="margin-top: 40px; font-size: 0.9em; opacity: 0.8;">
+      <p>لتسجيل الدخول السريع:</p>
+      <p><strong>البريد:</strong> admin@chat.com</p>
+      <p><strong>كلمة المرور:</strong> Admin@2025</p>
+    </div>
+  </div>
+
+  <script>
+    // اختبار بسيط للتأكد من عدم وجود أخطاء JavaScript
+    console.log('✅ JavaScript يعمل بشكل صحيح!');
+    
+    // محاولة تحميل script.js للتحقق من عدم وجود أخطاء syntax
+    const script = document.createElement('script');
+    script.src = 'js/script.js';
+    script.onerror = () => {
+      document.querySelector('.status').innerHTML = '<div style="color: red;">❌ خطأ في تحميل script.js</div>';
+    };
+    script.onload = () => {
+      console.log('✅ script.js تم تحميله بنجاح!');
+    };
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>

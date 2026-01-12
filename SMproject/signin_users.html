@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <title>تسجيل الدخول - Discord</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <!-- Animated Background Circles -->
+  <div class="auth-circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Auth Container with Two Columns -->
+  <div class="auth-container auth-container-wide">
+    <div class="auth-left">
+      <h2>مرحباً بعودتك!</h2>
+      <p class="subtitle">يسعدنا رؤيتك مرة أخرى!</p>
+      
+      <form id="signin-form" class="auth-form" novalidate>
+        <!-- Email or Phone -->
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required">*</span>
+            البريد الإلكتروني أو رقم الهاتف
+          </label>
+          <input type="text" id="signin-username" required />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required">*</span>
+            كلمة المرور
+          </label>
+          <input type="password" id="signin-password" required />
+          <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-button">تسجيل الدخول</button>
+
+        <!-- Error Message -->
+        <div id="signin-error" class="error-message" style="display: none;"></div>
+      </form>
+
+      <!-- Footer Link -->
+      <div class="auth-footer">
+        <p class="auth-footer-text">
+          هل تحتاج إلى حساب؟ <a href="register_users.html">سجّل</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- QR Code Section -->
+    <div class="auth-right">
+      <div class="qr-section">
+        <div class="qr-code">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://discord.com" alt="QR Code" />
+        </div>
+        <h3 class="qr-title">تسجيل الدخول باستخدام رمز الاستجابة السريعة</h3>
+        <p class="qr-description">
+          امسح هذا باستخدام تطبيق <strong>الهاتف المحمول</strong> لتسجيل الدخول على الفور.
+        </p>
+        <a href="#" class="qr-alternative">أو، سجّل الدخول باستخدام مفتاح المرور</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

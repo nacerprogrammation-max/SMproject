@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="description" content="منصة محادثات عربية حديثة للتواصل مع الأصدقاء والمجموعات" />
+  <meta name="keywords" content="محادثات, شات, عربي, أصدقاء, مجموعات" />
+  <title>منصة المحادثات - تواصل مع أصدقائك</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .landing-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .landing-circles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .landing-circles .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .landing-circles .circle:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      top: -150px;
+      right: -150px;
+      animation-delay: 0s;
+    }
+
+    .landing-circles .circle:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      bottom: -100px;
+      left: -100px;
+      animation-delay: 2s;
+    }
+
+    .landing-circles .circle:nth-child(3) {
+      width: 400px;
+      height: 400px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+      max-width: 800px;
+    }
+
+    .landing-logo {
+      font-size: 72px;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .landing-title {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .landing-subtitle {
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .landing-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .landing-btn {
+      padding: 16px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .landing-btn-primary {
+      background: white;
+      color: #667eea;
+    }
+
+    .landing-btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .landing-btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .landing-btn-secondary:hover {
+      background: white;
+      color: #667eea;
+      transform: translateY(-3px);
+    }
+
+    .landing-features {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feature-description {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .landing-title {
+        font-size: 36px;
+      }
+
+      .landing-subtitle {
+        font-size: 16px;
+      }
+
+      .landing-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .landing-btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-page">
+    <!-- Animated Background Circles -->
+    <div class="landing-circles">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </div>
+
+    <!-- Landing Content -->
+    <div class="landing-content">
+      <div class="landing-logo">💬</div>
+      <h1 class="landing-title">مرحباً بك في منصة المحادثات</h1>
+      <p class="landing-subtitle">
+        تواصل مع أصدقائك، أنشئ مجموعات، وشارك اللحظات الجميلة في منصة محادثات عربية حديثة وآمنة
+      </p>
+
+      <div class="landing-buttons">
+        <a href="register_users.html" class="landing-btn landing-btn-primary">
+          إنشاء حساب جديد
+        </a>
+        <a href="signin_users.html" class="landing-btn landing-btn-secondary">
+          تسجيل الدخول
+        </a>
+      </div>
+
+      <div class="landing-features">
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3 class="feature-title">محادثات خاصة</h3>
+          <p class="feature-description">تواصل مع أصدقائك في محادثات خاصة وآمنة</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3 class="feature-title">محادثات عامة</h3>
+          <p class="feature-description">شارك في النقاشات العامة مع الجميع</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👨‍👩‍👧‍👦</div>
+          <h3 class="feature-title">مجموعات</h3>
+          <p class="feature-description">أنشئ مجموعاتك الخاصة وادعُ أصدقاءك</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3 class="feature-title">ثيمات متعددة</h3>
+          <p class="feature-description">اختر من بين ثيمات متنوعة تناسب ذوقك</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check if user is already logged in
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (currentUser) {
+      // Redirect to chat page if already logged in
+      window.location.href = "chat.html";
+    }
+  </script>
+</body>
+</html>

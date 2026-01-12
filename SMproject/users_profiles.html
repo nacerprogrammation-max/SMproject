@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <title>الملف الشخصي - Discord</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <!-- Animated Background Circles -->
+  <div class="auth-circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Profile Container with Preview -->
+  <div class="profile-with-preview-container">
+    
+    <!-- Left Side: Profile Preview -->
+    <div class="profile-preview-card">
+      <div class="preview-banner" id="preview-banner"></div>
+      <div class="preview-content">
+        <div class="preview-avatar-wrapper">
+          <div class="preview-avatar" id="preview-avatar">
+            <div class="preview-avatar-placeholder" id="preview-avatar-placeholder">👤</div>
+            <img id="preview-avatar-img" style="display: none;" />
+          </div>
+        </div>
+        <div class="preview-info">
+          <div class="preview-username" id="preview-username">اسم المستخدم</div>
+          <div class="preview-badge">👤 عضو</div>
+          <div class="preview-divider"></div>
+          <div class="preview-detail">
+            <div class="preview-label">عضو منذ</div>
+            <div class="preview-value" id="preview-member-since">يناير 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Edit Form -->
+    <div class="auth-container" style="margin: 0; max-width: 100%; box-shadow: none;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <h2 style="margin: 0;">تعديل الملف الشخصي</h2>
+        <button id="back-to-chat" class="icon-btn" title="العودة للمحادثة" style="background: var(--discord-input); padding: 8px; border-radius: 4px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+      </div>
+      <p class="subtitle">التغييرات تظهر مباشرة في المعاينة</p>
+      
+      <form id="profile-form" class="auth-form" novalidate>
+        <!-- Profile Picture Upload -->
+        <div class="form-group profile-picture-group">
+          <label class="form-label">الصورة الشخصية</label>
+          <div class="profile-picture-upload">
+            <div class="profile-picture-preview" id="profile-picture-preview">
+              <div class="profile-picture-placeholder" id="profile-picture-placeholder">👤</div>
+              <img id="profile-picture-img" style="display: none;" />
+            </div>
+            <label for="profile-picture-input" class="profile-picture-label">
+              اختر صورة
+            </label>
+            <input type="file" id="profile-picture-input" accept="image/*" style="display: none;" />
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required">*</span>
+            اسم المستخدم
+          </label>
+          <input type="text" id="profile-username" required />
+        </div>
+
+        <!-- Banner Customization -->
+        <div class="form-group">
+          <label class="form-label">خلفية البروفايل</label>
+          <div class="banner-controls">
+            <button type="button" class="banner-control-btn" id="upload-banner-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              رفع صورة
+            </button>
+            <button type="button" class="banner-control-btn" id="remove-banner-btn" style="display: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              إزالة
+            </button>
+            <input type="file" id="banner-input" accept="image/*" style="display: none;" />
+          </div>
+          <div class="banner-gradients" id="banner-gradients">
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #5865F2 0%, #3B5998 100%)"></div>
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></div>
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"></div>
+            <div class="banner-gradient-option" data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)"></div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-button">حفظ التغييرات</button>
+
+        <!-- Success/Error Message -->
+        <div id="profile-msg" class="success-message" style="display: none;"></div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Firebase SDK (للمزامنة الفورية) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-integration.js"></script>
+  
+  <script src="js/script.js"></script>
+</body>
+</html>

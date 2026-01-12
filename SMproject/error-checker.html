@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فحص الأخطاء</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      direction: rtl;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .status {
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    .console-output {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      max-height: 400px;
+      overflow-y: auto;
+      margin: 20px 0;
+      direction: ltr;
+      text-align: left;
+    }
+    .console-error {
+      color: #f48771;
+      margin: 5px 0;
+    }
+    .console-warn {
+      color: #dcdcaa;
+      margin: 5px 0;
+    }
+    .console-log {
+      color: #4ec9b0;
+      margin: 5px 0;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    .test-section h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 فحص أخطاء JavaScript</h1>
+    
+    <div id="loading-status" class="status warning">
+      ⏳ جاري فحص الملفات...
+    </div>
+
+    <div class="test-section">
+      <h3>📄 فحص script.js</h3>
+      <div id="script-status"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>🔥 فحص firebase-integration.js</h3>
+      <div id="firebase-status"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>📝 سجل Console</h3>
+      <div class="console-output" id="console-output"></div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button onclick="window.location.reload()">🔄 إعادة الفحص</button>
+      <button onclick="clearConsole()">🗑️ مسح السجل</button>
+      <button onclick="window.open('index.html')">🏠 الصفحة الرئيسية</button>
+    </div>
+  </div>
+
+  <script>
+    const consoleOutput = document.getElementById('console-output');
+    const loadingStatus = document.getElementById('loading-status');
+    const scriptStatus = document.getElementById('script-status');
+    const firebaseStatus = document.getElementById('firebase-status');
+    
+    let errorCount = 0;
+    let warningCount = 0;
+    
+    // التقاط جميع أخطاء Console
+    const originalError = console.error;
+    const originalWarn = console.warn;
+    const originalLog = console.log;
+    
+    function addToConsole(message, type = 'log') {
+      const div = document.createElement('div');
+      div.className = `console-${type}`;
+      
+      const timestamp = new Date().toLocaleTimeString('ar-SA');
+      div.textContent = `[${timestamp}] ${message}`;
+      
+      consoleOutput.appendChild(div);
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+      
+      if (type === 'error') errorCount++;
+      if (type === 'warn') warningCount++;
+    }
+    
+    console.error = function(...args) {
+      addToConsole(args.join(' '), 'error');
+      originalError.apply(console, args);
+    };
+    
+    console.warn = function(...args) {
+      addToConsole(args.join(' '), 'warn');
+      originalWarn.apply(console, args);
+    };
+    
+    console.log = function(...args) {
+      addToConsole(args.join(' '), 'log');
+      originalLog.apply(console, args);
+    };
+    
+    function clearConsole() {
+      consoleOutput.innerHTML = '';
+      errorCount = 0;
+      warningCount = 0;
+    }
+    
+    // التقاط الأخطاء العامة
+    window.onerror = function(message, source, lineno, colno, error) {
+      console.error(`خطأ عام: ${message} في ${source}:${lineno}:${colno}`);
+      return false;
+    };
+    
+    // فحص تحميل script.js
+    function checkScript() {
+      const script = document.createElement('script');
+      script.src = 'js/script.js';
+      
+      script.onerror = function() {
+        scriptStatus.innerHTML = '<div class="status error">❌ فشل تحميل script.js</div>';
+        console.error('فشل تحميل script.js');
+      };
+      
+      script.onload = function() {
+        scriptStatus.innerHTML = '<div class="status success">✅ تم تحميل script.js بنجاح</div>';
+        console.log('✅ تم تحميل script.js بنجاح');
+      };
+      
+      document.head.appendChild(script);
+    }
+    
+    // فحص تحميل firebase-integration.js
+    function checkFirebase() {
+      const script = document.createElement('script');
+      script.src = 'js/firebase-integration.js';
+      
+      script.onerror = function() {
+        firebaseStatus.innerHTML = '<div class="status error">❌ فشل تحميل firebase-integration.js</div>';
+        console.error('فشل تحميل firebase-integration.js');
+      };
+      
+      script.onload = function() {
+        firebaseStatus.innerHTML = '<div class="status success">✅ تم تحميل firebase-integration.js بنجاح</div>';
+        console.log('✅ تم تحميل firebase-integration.js بنجاح');
+      };
+      
+      document.head.appendChild(script);
+    }
+    
+    // بدء الفحص
+    setTimeout(() => {
+      console.log('🔍 بدء فحص الملفات...');
+      checkScript();
+      
+      setTimeout(() => {
+        checkFirebase();
+        
+        setTimeout(() => {
+          if (errorCount === 0) {
+            loadingStatus.innerHTML = '✅ <strong>لا توجد أخطاء!</strong> جميع الملفات تعمل بشكل صحيح';
+            loadingStatus.className = 'status success';
+          } else {
+            loadingStatus.innerHTML = `❌ <strong>وُجدت ${errorCount} أخطاء</strong> - انظر السجل أدناه`;
+            loadingStatus.className = 'status error';
+          }
+          
+          if (warningCount > 0) {
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'status warning';
+            warningDiv.innerHTML = `⚠️ يوجد ${warningCount} تحذير`;
+            loadingStatus.parentNode.insertBefore(warningDiv, loadingStatus.nextSibling);
+          }
+          
+          console.log(`\n📊 النتيجة النهائية:`);
+          console.log(`  • الأخطاء: ${errorCount}`);
+          console.log(`  • التحذيرات: ${warningCount}`);
+        }, 2000);
+      }, 1000);
+    }, 500);
+  </script>
+</body>
+</html>

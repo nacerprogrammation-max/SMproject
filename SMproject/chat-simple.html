@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختبار الشات - نسخة مبسطة</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; color: #333; margin-bottom: 20px; }
+    .status {
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .status-ok { background: #d4edda; color: #155724; }
+    .status-wait { background: #fff3cd; color: #856404; }
+    .messages {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #fafafa;
+      border-radius: 5px;
+    }
+    .message {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      animation: slideIn 0.3s;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message-user { font-weight: bold; }
+    .message-time { font-size: 11px; opacity: 0.8; margin-top: 5px; }
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 30px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+    .instructions {
+      background: #e7f3ff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💬 شات بسيط</h1>
+    
+    <div class="instructions">
+      <strong>📋 اختبار الرسائل الفورية:</strong><br>
+      1️⃣ افتح هذه الصفحة في نافذة ثانية (Ctrl + N)<br>
+      2️⃣ اكتب رسالة في أي نافذة<br>
+      3️⃣ <strong>المفروض تظهر فوراً في النافذة الثانية!</strong>
+    </div>
+    
+    <div id="status" class="status status-wait">⏳ جاري الاتصال...</div>
+    
+    <div class="messages" id="messages">
+      <div style="text-align: center; color: #999; padding: 40px;">
+        لا توجد رسائل بعد. ابدأ المحادثة!
+      </div>
+    </div>
+    
+    <div class="input-area">
+      <input 
+        type="text" 
+        id="messageInput" 
+        placeholder="اكتب رسالتك هنا..."
+        onkeypress="if(event.key==='Enter') sendMessage()"
+      />
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-realtime.js"></script>
+  
+  <script>
+    const messagesDiv = document.getElementById('messages');
+    const statusDiv = document.getElementById('status');
+    const messageInput = document.getElementById('messageInput');
+    
+    let currentUser = 'User' + Math.floor(Math.random() * 1000);
+    let isListening = false;
+
+    // عرض الرسائل
+    function displayMessages(messages) {
+      if (!messages || messages.length === 0) {
+        messagesDiv.innerHTML = `
+          <div style="text-align: center; color: #999; padding: 40px;">
+            لا توجد رسائل بعد. ابدأ المحادثة!
+          </div>
+        `;
+        return;
+      }
+      
+      messagesDiv.innerHTML = messages.map(msg => `
+        <div class="message">
+          <div class="message-user">${msg.username}</div>
+          <div>${msg.text}</div>
+          <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString('ar-SA')}</div>
+        </div>
+      `).join('');
+      
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // بدء الاستماع
+    function startListening() {
+      if (isListening) return;
+      
+      if (typeof window.startListeningToMessages === 'function') {
+        window.startListeningToMessages((messages) => {
+          console.log('📨 Received:', messages.length, 'messages');
+          displayMessages(messages);
+        });
+        
+        isListening = true;
+        statusDiv.className = 'status status-ok';
+        statusDiv.textContent = '✅ متصل - الرسائل الفورية نشطة';
+        console.log('✅ Listening started');
+      } else {
+        console.log('⚠️ Function not available yet');
+      }
+    }
+
+    // إرسال رسالة
+    async function sendMessage() {
+      const text = messageInput.value.trim();
+      if (!text) return;
+      
+      if (!window.firebaseDB) {
+        alert('غير متصل بـ Firebase!');
+        return;
+      }
+      
+      try {
+        // قراءة الرسائل الحالية
+        const snapshot = await window.firebaseDB.ref('messages/public').once('value');
+        const currentMessages = snapshot.val() || [];
+        
+        // إضافة الرسالة الجديدة
+        const newMessage = {
+          username: currentUser,
+          text: text,
+          timestamp: Date.now()
+        };
+        
+        currentMessages.push(newMessage);
+        
+        // حفظ في Firebase
+        await window.firebaseDB.ref('messages/public').set(currentMessages);
+        
+        messageInput.value = '';
+        console.log('✅ Message sent');
+        
+      } catch (error) {
+        console.error('❌ Send error:', error);
+        alert('خطأ في الإرسال: ' + error.message);
+      }
+    }
+
+    // التهيئة
+    function init() {
+      console.log('🚀 Initializing chat...');
+      
+      // محاولة فورية
+      startListening();
+      
+      // الاستماع لحدث Firebase جاهز
+      window.addEventListener('firebaseReady', () => {
+        console.log('🎯 Firebase ready event');
+        startListening();
+      });
+      
+      // محاولة إضافية بعد ثانية
+      setTimeout(() => {
+        if (!isListening) {
+          console.log('⏰ Retry after 1 second');
+          startListening();
+        }
+      }, 1000);
+    }
+
+    // بدء التهيئة
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
